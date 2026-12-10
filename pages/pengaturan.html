@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pengaturan Aplikasi – SIDOK-JJ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/components.css" rel="stylesheet">
+    <link href="../assets/css/dashboard.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<main class="main">
+    <div class="top" id="top"></div>
+    <div x-data="pengaturan" x-cloak class="row g-4">
+        <div class="col-lg-6">
+            <form class="neu p-4 h-100" @submit.prevent="save()">
+                <h6>Identitas Instansi</h6>
+                <label for="setting-instansi">Nama Bidang</label>
+                <input id="setting-instansi" class="inp mb-3" x-model="s.instansi" required maxlength="120">
+                <button type="submit" class="btn-n pri">Simpan</button>
+            </form>
+        </div>
+        <div class="col-lg-6">
+            <section class="neu p-4 h-100">
+                <h6>Database Excel dan Backup</h6>
+                <label for="database-import">Import database (.xlsx)</label>
+                <input id="database-import" type="file" accept=".xlsx" class="inp mb-3" @change="imp($event)">
+                <button type="button" class="btn-n mb-3" @click="exportDb()"><i class="fa fa-file-excel"></i> Export Database Excel</button>
+                <p class="small mu">Berkas foto tidak ikut dalam file Excel maupun Backup JSON; foto tersimpan lokal di browser ini.</p>
+                <button type="button" class="btn-n mb-3" @click="backup()"><i class="fa fa-download"></i> Backup JSON</button>
+                <label for="database-restore">Restore JSON</label>
+                <input id="database-restore" type="file" accept=".json,application/json" class="inp mb-3" @change="restore($event)">
+                <button type="button" class="btn-n dn" @click="reset()"><i class="fa fa-trash"></i> Reset Semua Data</button>
+                <p class="small mu mt-2 mb-0">Reset menghapus semua data tabel dan foto. Data contoh tidak akan dibuat kembali otomatis.</p>
+            </section>
+        </div>
+        <div class="col-12">
+            <section class="neu p-4">
+                <h6>Informasi Aplikasi</h6>
+                <p class="mb-0 mu">SIDOK-JJ – Frontend Only. Tabel tersimpan di LocalStorage dan foto di IndexedDB. Data tersedia hanya pada browser dan perangkat tempat data dimasukkan.</p>
+            </section>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/excel-db.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>App.mount("pengaturan")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Laporan – SIDOK-JJ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/components.css" rel="stylesheet">
+    <link href="../assets/css/dashboard.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <style>
+        .report-print-header { display: none; }
+        @media print {
+            @page { size: A4 landscape; margin: 8mm; }
+            html, body, .main { width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #17212f !important; }
+            body { font: 9pt Arial, sans-serif !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .main { box-shadow: none !important; }
+            .side, .top, .report-actions, .report-filters { display: none !important; }
+            .report-print-header { display: block; margin: 0 0 5mm; padding: 0 0 3mm; border-bottom: 2px solid #263d5b; text-align: center; }
+            .report-print-brands { display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+            .report-print-brands img { width: 18mm; height: 18mm; object-fit: contain; }
+            .report-print-agency { display: grid; gap: 1mm; color: #17212f; line-height: 1.15; }
+            .report-print-agency strong { font-size: 11pt; }
+            .report-print-agency span { font-size: 8pt; }
+            .report-print-header h1 { margin: 3mm 0 1mm; font-size: 13pt; font-weight: 700; }
+            .report-print-header p { margin: 0; font-size: 8pt; }
+            .report-print-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 2mm 8mm; margin-top: 2mm; font-size: 8pt; }
+            .report-metrics { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; margin: 0 0 3mm !important; }
+            .report-metrics > div { width: auto !important; padding: 0 !important; }
+            .report-metric, .report-summary, .report-detail { border: 1px solid #aeb8c5 !important; border-radius: 0 !important; background: #fff !important; box-shadow: none !important; color: #17212f !important; }
+            .report-metric { min-height: 0; padding: 2mm 3mm !important; }
+            .report-metric small { color: #394b60 !important; font-size: 7.5pt; }
+            .report-metric h3 { margin: 1mm 0 0; color: #17212f !important; font-size: 12pt; }
+            .report-summary, .report-detail { margin: 0 0 3mm !important; padding: 2.5mm !important; break-inside: auto; }
+            .report-summary h6, .report-detail h6 { margin: 0 0 2mm; color: #17212f !important; font-size: 9pt; font-weight: 700; }
+            .report-summary .table-wrap, .report-detail .table-wrap { overflow: visible !important; }
+            .report-summary .tbl, .report-detail .tbl { width: 100% !important; min-width: 0 !important; margin: 0; border-collapse: collapse; table-layout: fixed; color: #17212f !important; font-size: 8pt !important; }
+            .report-summary .tbl th, .report-detail .tbl th { padding: 1.5mm 1mm !important; border: 1px solid #78879a; background: #263d5b !important; color: #fff !important; font-size: 7pt !important; white-space: normal !important; overflow-wrap: anywhere; }
+            .report-summary .tbl td, .report-detail .tbl td { padding: 1.5mm 1mm !important; border: 1px solid #aeb8c5; color: #17212f !important; font-size: 7.5pt !important; line-height: 1.2; overflow-wrap: anywhere; vertical-align: middle; }
+            .report-summary .tbl th, .report-summary .tbl td { text-align: center; }
+            .report-detail .tbl th:nth-child(1), .report-detail .tbl td:nth-child(1) { width: 3.5%; }
+            .report-detail .tbl th:nth-child(2), .report-detail .tbl td:nth-child(2) { width: 9%; }
+            .report-detail .tbl th:nth-child(3), .report-detail .tbl td:nth-child(3) { width: 15%; }
+            .report-detail .tbl th:nth-child(4), .report-detail .tbl td:nth-child(4),
+            .report-detail .tbl th:nth-child(5), .report-detail .tbl td:nth-child(5) { width: 8%; }
+            .report-detail .tbl th:nth-child(6), .report-detail .tbl td:nth-child(6) { width: 5%; }
+            .report-detail .tbl th:nth-child(7), .report-detail .tbl td:nth-child(7),
+            .report-detail .tbl th:nth-child(8), .report-detail .tbl td:nth-child(8) { width: 7.5%; }
+            .report-detail .tbl th:nth-child(9), .report-detail .tbl td:nth-child(9) { width: 9%; }
+            .report-detail .tbl th:nth-child(10), .report-detail .tbl td:nth-child(10) { width: 7%; white-space: nowrap; overflow-wrap: normal; }
+            .report-detail .tbl th:nth-child(11), .report-detail .tbl td:nth-child(11),
+            .report-detail .tbl th:nth-child(12), .report-detail .tbl td:nth-child(12) { width: 10.25%; }
+            .report-detail .tbl tr { break-inside: avoid; page-break-inside: avoid; }
+            .report-detail .tbl thead { display: table-header-group; }
+            .report-detail .tbl .bdg { padding: 0; border-radius: 0; background: transparent !important; box-shadow: none !important; color: #17212f !important; font-size: inherit; }
+            .report-detail-photo { display: block; width: 100%; max-height: 20mm; object-fit: contain; }
+            .report-summary p, .report-detail p { color: #394b60 !important; font-size: 8pt; }
+            .alert { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<main class="main">
+    <div class="top" id="top"></div>
+    <div x-data="lap" x-cloak>
+        <header class="report-print-header">
+            <div class="report-print-brands">
+                <img src="../Logo.webp" alt="Logo PUPR">
+                <div class="report-print-agency">
+                    <strong>PEMERINTAH KABUPATEN DEIYAI</strong>
+                    <strong>DINAS PEKERJAAN UMUM DAN PENATAAN RUANG</strong>
+                    <strong>BIDANG BINA MARGA</strong>
+                    <span>PROVINSI PAPUA TENGAH</span>
+                </div>
+                <img src="../logo-kabupaten.png" alt="Lambang Kabupaten Deiyai">
+            </div>
+            <h1>LAPORAN MONITORING PEKERJAAN</h1>
+            <p>JALAN DAN JEMBATAN</p>
+            <div class="report-print-meta">
+                <span>Tahun: <strong x-text="year || 'Semua'"></strong></span>
+                <span>Distrik: <strong x-text="district || 'Semua'"></strong></span>
+                <span>Status: <strong x-text="status || 'Semua'"></strong></span>
+                <span x-show="q.trim()">Pencarian: <strong x-text="q"></strong></span>
+            </div>
+        </header>
+        <div class="neu p-3 mb-4 d-flex gap-2 flex-wrap report-actions">
+            <button type="button" class="btn-n pri" @click="xls()"><i class="fa fa-file-excel"></i> Export Laporan Excel</button>
+            <button type="button" class="btn-n pri" @click="pdf()"><i class="fa fa-file-pdf"></i> Export Laporan PDF</button>
+            <button type="button" class="btn-n" @click="print()"><i class="fa fa-print"></i> Cetak</button>
+        </div>
+
+        <div class="neu p-3 mb-4 report-filters">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-4">
+                    <label for="report-search">Cari pekerjaan</label>
+                    <input id="report-search" class="inp" placeholder="Kode, nama, lokasi..." x-model="q">
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label for="report-year">Tahun anggaran</label>
+                    <select id="report-year" class="inp" x-model="year">
+                        <option value="">Semua tahun</option>
+                        <template x-for="y in years" :key="y"><option :value="y" x-text="y"></option></template>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <label for="report-district">Distrik</label>
+                    <select id="report-district" class="inp" x-model="district">
+                        <option value="">Semua distrik</option>
+                        <template x-for="d in districts" :key="d"><option :value="d" x-text="d"></option></template>
+                    </select>
+                </div>
+                <div class="col-8 col-lg-2">
+                    <label for="report-status">Status</label>
+                    <select id="report-status" class="inp" x-model="status">
+                        <option value="">Semua status</option>
+                        <template x-for="s in statusOptions" :key="s"><option :value="s" x-text="s"></option></template>
+                    </select>
+                </div>
+                <div class="col-4 col-lg-1">
+                    <button type="button" class="btn-n w-100" @click="clearFilters()" title="Hapus filter" aria-label="Hapus filter"><i class="fa fa-rotate-left"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4 report-metrics">
+            <div class="col-6 col-xl-3"><div class="neu p-3 report-metric"><small>Total Pekerjaan</small><h3 x-text="totals.pekerjaan"></h3></div></div>
+            <div class="col-6 col-xl-3"><div class="neu p-3 report-metric"><small>Sudah Dimonitor</small><h3 x-text="totals.monitoring"></h3></div></div>
+            <div class="col-6 col-xl-3"><div class="neu p-3 report-metric"><small>Status Selesai</small><h3 x-text="totals.selesai"></h3></div></div>
+            <div class="col-6 col-xl-3"><div class="neu p-3 report-metric"><small>Total Foto</small><h3 x-text="totals.foto"></h3></div></div>
+        </div>
+        <div class="alert alert-warning py-2" role="status" x-show="orphaned.monitoring || orphaned.documentation">
+            Ada <strong x-text="orphaned.monitoring"></strong> data monitoring dan <strong x-text="orphaned.documentation"></strong> dokumentasi tanpa relasi pekerjaan valid. Data tersebut ditandai pada ekspor dan tidak masuk ke rincian per pekerjaan.
+        </div>
+
+        <section class="neu p-3 mb-4 report-summary">
+            <h6>Rekapitulasi Tahunan</h6>
+            <div class="table-wrap">
+                <table class="tbl" aria-label="Rekapitulasi pekerjaan dan dokumentasi per tahun">
+                    <thead><tr><th scope="col">Tahun</th><th scope="col">Pekerjaan</th><th scope="col">Dimonitor</th><th scope="col">Selesai</th><th scope="col">Foto Sebelum</th><th scope="col">Foto Setelah</th></tr></thead>
+                    <tbody>
+                        <template x-for="r in yearly" :key="r.tahun">
+                            <tr><td x-text="r.tahun"></td><td x-text="r.pekerjaan"></td><td x-text="r.monitoring"></td><td x-text="r.selesai"></td><td x-text="r.sebelum"></td><td x-text="r.setelah"></td></tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <p x-show="!yearly.length" class="text-center mu mt-3 mb-0">Belum ada data untuk filter ini.</p>
+        </section>
+
+        <section class="neu p-3 report-detail">
+            <h6>Rincian Pekerjaan</h6>
+            <div class="table-wrap">
+                <table class="tbl report-detail-table" aria-label="Rincian pekerjaan, monitoring, dan dokumentasi">
+                    <thead><tr><th scope="col">#</th><th scope="col">Kode</th><th scope="col">Nama Pekerjaan</th><th scope="col">Distrik</th><th scope="col">Kampung</th><th scope="col">Tahun</th><th scope="col">Tanggal Mulai</th><th scope="col">Tanggal Selesai</th><th scope="col">Status</th><th scope="col">Progres</th><th scope="col">Foto Sebelum</th><th scope="col">Foto Setelah</th></tr></thead>
+                    <tbody>
+                        <template x-for="(r,i) in rows" :key="r.id">
+                            <tr>
+                                <td x-text="i+1"></td><td x-text="r.kode"></td><td x-text="r.nama"></td><td x-text="r.distrik"></td><td x-text="r.kampung"></td><td x-text="r.tahun"></td><td x-text="r.tgl_mulai || '—'"></td><td x-text="r.tgl_selesai || '—'"></td>
+                                <td><span class="bdg" x-text="r.status"></span></td><td x-text="r.progres===null?'—':r.progres+'%'"></td>
+                                <td class="report-photo-cell">
+                                    <span x-show="!printing" x-text="r.fotoSebelum"></span>
+                                    <img class="report-detail-photo" x-show="printing && latestPhoto(r, 'Sebelum')" :src="photoUrl(r, 'Sebelum')" alt="Foto sebelum pekerjaan">
+                                    <span class="report-print-empty" x-show="printing && !latestPhoto(r, 'Sebelum')">—</span>
+                                </td>
+                                <td class="report-photo-cell">
+                                    <span x-show="!printing" x-text="r.fotoSetelah"></span>
+                                    <img class="report-detail-photo" x-show="printing && latestPhoto(r, 'Setelah')" :src="photoUrl(r, 'Setelah')" alt="Foto setelah pekerjaan">
+                                    <span class="report-print-empty" x-show="printing && !latestPhoto(r, 'Setelah')">—</span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <p x-show="!rows.length" class="text-center mu mt-3 mb-0">Belum ada pekerjaan untuk filter ini.</p>
+        </section>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/excel-db.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/laporan.js"></script>
+<script>App.mount("laporan")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</body>
+</html>

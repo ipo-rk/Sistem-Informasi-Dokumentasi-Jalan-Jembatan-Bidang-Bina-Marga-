@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard – SIDOK-JJ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/components.css" rel="stylesheet">
+    <link href="assets/css/dashboard.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<main class="main">
+    <div class="top" id="top"></div>
+    <div class="dashboard-page" x-data="dash" x-cloak>
+        <section class="dashboard-stats" aria-label="Ringkasan data SIDOK-JJ">
+            <template x-for="card in statCards" :key="card.key">
+                <article class="neu dashboard-stat">
+                    <div class="dashboard-stat-icon" :class="card.tone"><i class="fa" :class="card.icon" aria-hidden="true"></i></div>
+                    <div class="dashboard-stat-content">
+                        <span class="dashboard-stat-label" x-text="card.label"></span>
+                        <strong x-text="card.value"></strong>
+                        <small x-text="card.note"></small>
+                    </div>
+                </article>
+            </template>
+        </section>
+
+        <section class="dashboard-overview">
+            <article class="neu dashboard-panel dashboard-chart-panel">
+                <header class="dashboard-panel-heading">
+                    <div>
+                        <h2>Pekerjaan per Tahun Anggaran</h2>
+                        <p>Jumlah data pekerjaan berdasarkan tahun yang tercatat.</p>
+                    </div>
+                    <span class="dashboard-panel-icon"><i class="fa fa-chart-column" aria-hidden="true"></i></span>
+                </header>
+                <div class="chart-container" x-show="chartHasData && !chartError">
+                    <canvas x-ref="c" role="img" aria-label="Jumlah pekerjaan per tahun anggaran"></canvas>
+                </div>
+                <p class="dashboard-empty" x-show="!chartHasData && !chartError">Belum ada data pekerjaan untuk ditampilkan. Tambahkan pekerjaan agar grafik terisi.</p>
+                <p class="dashboard-error" x-show="chartError" x-text="chartError" role="alert"></p>
+            </article>
+
+            <article class="neu dashboard-panel dashboard-activity-panel">
+                <header class="dashboard-panel-heading">
+                    <div>
+                        <h2>Dokumentasi Terbaru</h2>
+                        <p>Foto terbaru yang terhubung dengan pekerjaan.</p>
+                    </div>
+                    <a class="dashboard-panel-icon dashboard-icon-link" href="pages/dokumentasi-foto.html" aria-label="Buka dokumentasi foto"><i class="fa fa-camera" aria-hidden="true"></i></a>
+                </header>
+                <div class="dashboard-activity-list" x-show="recent.length">
+                    <template x-for="row in recent" :key="row.id">
+                        <a class="dashboard-activity" href="pages/dokumentasi-foto.html">
+                            <span class="dashboard-activity-icon"><i class="fa fa-image" aria-hidden="true"></i></span>
+                            <span class="dashboard-activity-body">
+                                <strong x-text="row.jobKode"></strong>
+                                <span x-text="row.nama"></span>
+                                <small x-text="[row.tanggal, row.tahap, row.lokasi].filter(Boolean).join(' · ')"></small>
+                            </span>
+                            <span class="bdg" :class="row.tahap" x-text="row.tahap"></span>
+                        </a>
+                    </template>
+                </div>
+                <div class="dashboard-empty" x-show="!recent.length">
+                    <i class="fa fa-camera-retro" aria-hidden="true"></i>
+                    <p>Belum ada dokumentasi foto.</p>
+                    <a href="pages/dokumentasi-foto.html">Tambah dokumentasi</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="neu dashboard-panel dashboard-jobs-panel">
+            <header class="dashboard-panel-heading">
+                <div>
+                    <h2>Daftar Pekerjaan</h2>
+                    <p x-text="'Ringkasan '+recentJobs.length+' dari '+s.pek+' pekerjaan, diurutkan menurut tahun anggaran dan kode.'"></p>
+                </div>
+                <a class="btn-n sm dashboard-all-link" href="pages/data-pekerjaan.html"><i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i> Semua Pekerjaan</a>
+            </header>
+            <div class="table-wrap dashboard-table-wrap" x-show="recentJobs.length">
+                <table class="tbl dashboard-table" aria-label="Daftar pekerjaan terbaru">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Nama Pekerjaan</th>
+                            <th scope="col">Lokasi</th>
+                            <th scope="col">Tahun</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="job in recentJobs" :key="job.id">
+                            <tr>
+                                <td><span class="dashboard-job-code" x-text="job.kode"></span></td>
+                                <td><strong class="dashboard-job-name" x-text="job.nama"></strong></td>
+                                <td x-text="job.lokasi"></td>
+                                <td x-text="job.tahun_anggaran"></td>
+                                <td><span class="dashboard-status" :class="job.statusClass" x-text="job.status"></span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="dashboard-empty" x-show="!recentJobs.length">
+                <i class="fa fa-road" aria-hidden="true"></i>
+                <p>Belum ada data pekerjaan.</p>
+                <a href="pages/data-pekerjaan.html">Tambah pekerjaan</a>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/excel-db.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script>App.mount("dashboard")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</body>
+</html>
