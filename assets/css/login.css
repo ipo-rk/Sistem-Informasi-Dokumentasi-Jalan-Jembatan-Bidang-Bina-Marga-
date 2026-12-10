@@ -328,6 +328,13 @@ body.login-body {
   }
 }
 @media (max-width: 700px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
   .login-body {
     background-position: left center;
     background-attachment: scroll;
@@ -345,7 +352,11 @@ body.login-body {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: center;
+    height: max-content;
+    min-height: 100vh;
+    min-height: 100svh;
     gap: clamp(10px, 2vh, 18px);
+    overflow: visible;
     padding: clamp(12px, 3vh, 24px) clamp(16px, 5vw, 24px);
   }
   .login-intro {
@@ -520,8 +531,19 @@ body.login-body {
   }
 }
 @media (min-width: 701px) and (max-height: 720px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
   .login-layout {
+    height: max-content;
+    min-height: 100vh;
+    min-height: 100svh;
     gap: clamp(28px, 4vw, 58px);
+    overflow: visible;
     padding: 12px clamp(24px, 4vw, 56px);
   }
   .login-logos {
