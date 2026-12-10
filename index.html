@@ -47,12 +47,18 @@
             </div>
             <form onsubmit="login(event)" class="login-form">
                 <div class="login-field">
-                    <label for="login-username">Username</label>
+                    <label for="login-username">Nama pengguna</label>
                     <input id="login-username" name="u" type="text" value="admin" autocomplete="username" required>
                 </div>
                 <div class="login-field">
-                    <label for="login-password">Password</label>
-                    <input id="login-password" name="p" type="password" autocomplete="current-password" required>
+                    <label for="login-password">Kata sandi</label>
+                    <div class="login-password-input">
+                        <input id="login-password" name="p" type="password" autocomplete="current-password" required>
+                        <button type="button" class="login-password-toggle" onclick="togglePasswordVisibility(this)"
+                            aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="login-password">
+                            <i class="fa fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <button type="submit" class="login-submit"><span>Masuk</span><i class="fa fa-arrow-right"
                         aria-hidden="true"></i></button>
